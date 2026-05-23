@@ -1,4 +1,5 @@
 import '../styles/Footer.css';
+import CONTACT from '../config/contact';
 
 function Footer() {
   return (
@@ -7,10 +8,16 @@ function Footer() {
         <div className="footer-section">
           <h3>Contacto</h3>
           <p>
-            Email: <a href="https://mail.google.com/mail/?view=cm&to=moyanico044@gmail.com" target="_blank" rel="noreferrer">moyanico044@gmail.com</a>
+            Email:{' '}
+            <a href={`https://mail.google.com/mail/?view=cm&to=${CONTACT.email}`} target="_blank" rel="noreferrer">
+              {CONTACT.email}
+            </a>
           </p>
           <p>
-            Teléfono: <a href="https://wa.me/543815737316" target="_blank" rel="noreferrer">+54 381 573 7316</a>
+            Teléfono:{' '}
+            <a href={CONTACT.waLink} target="_blank" rel="noreferrer">
+              {CONTACT.phoneDisplay}
+            </a>
           </p>
           <p>Tucumán, Argentina</p>
         </div>

@@ -2,20 +2,32 @@ import '../styles/Estudios.css';
 
 function Estudios({ data }) {
   return (
-    <div className="estudios-container">
-      <h2 className="section-title">Formación Académica</h2>
-      <div className="estudios-grid">
-        {/* map recorre el arreglo y crea una tarjeta por cada estudio */}
+    <section className="estudios-container" aria-labelledby="formacion-heading">
+      <h2 id="formacion-heading" className="section-title">Formación Académica</h2>
+
+      <div className="estudios-grid" role="list">
         {data.map((estudio) => (
-          <div key={estudio.id} className="estudio-card">
-            <h3>{estudio.titulo}</h3>
-            <p className="institucion">{estudio.institucion}</p>
-            <p className="anio">{estudio.anio}</p>
-            {estudio.descripcion && <p className="descripcion">{estudio.descripcion}</p>}
-          </div>
+          <article key={estudio.id} className="estudio-card" role="listitem" aria-label={estudio.titulo}>
+            <header className="estudio-card-header">
+              <h3 className="estudio-title">{estudio.titulo}</h3>
+              <div className="estudio-meta">
+                <span className="institucion">{estudio.institucion}</span>
+                <time className="anio" dateTime={estudio.anio}>{estudio.anio}</time>
+              </div>
+            </header>
+
+            {estudio.descripcion ? (
+              <div className="estudio-body">
+                <p className="descripcion">{estudio.descripcion}</p>
+              </div>
+            ) : (
+              <div className="estudio-body estudio-placeholder">
+              </div>
+            )}
+          </article>
         ))}
       </div>
-    </div>
+    </section>
   );
 }
 

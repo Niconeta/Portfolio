@@ -1,9 +1,7 @@
-import { useState } from 'react';
+import { FaGithub, FaLinkedinIn } from 'react-icons/fa6';
 import '../styles/Header.css';
 
 function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
-
   return (
     <header className="header">
       <div className="header-container">
@@ -11,28 +9,15 @@ function Header() {
           <h2>Nicolás Moya</h2>
         </div>
 
-        <button
-          type="button"
-          className={`menu-toggle ${menuOpen ? 'open' : ''}`}
-          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
-          aria-expanded={menuOpen}
-          onClick={() => setMenuOpen((prev) => !prev)}
-        >
-          <span className="menu-icon" />
-        </button>
-
-        <nav className={`header-nav ${menuOpen ? 'open' : ''}`}>
-          <a href="#footer" className="contact-header-btn" onClick={() => setMenuOpen(false)}>
-            Contacto
-          </a>
+        <nav className="header-nav" aria-label="Redes sociales">
           <div className="social-links">
             <a
               href="https://github.com/Niconeta"
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn"
-              onClick={() => setMenuOpen(false)}
             >
+              <FaGithub aria-hidden="true" />
               GitHub
             </a>
             <a
@@ -40,8 +25,8 @@ function Header() {
               target="_blank"
               rel="noopener noreferrer"
               className="social-btn"
-              onClick={() => setMenuOpen(false)}
             >
+              <FaLinkedinIn aria-hidden="true" />
               LinkedIn
             </a>
           </div>
