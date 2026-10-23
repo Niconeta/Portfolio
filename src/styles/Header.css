@@ -5,7 +5,6 @@
   position: sticky;
   top: 0;
   z-index: 5000;
-  backdrop-filter: blur(18px);
   box-shadow: 0 10px 30px rgba(2, 6, 23, 0.35);
   border-bottom: 1px solid var(--border);
 }

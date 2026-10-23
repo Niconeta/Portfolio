@@ -7,27 +7,13 @@ import FloatingWhatsApp from '../components/FloatingWhatsApp';
 const dataEstudios = [
   { 
     id: 1, 
-    titulo: "Estudios Primarios", 
-    institucion: "Escuela Primaria Bartolomé Mitre", 
-    anio: "2002 - 2008",
-    descripcion: ""
-  },
-  { 
-    id: 2, 
-    titulo: "Estudios Secundarios", 
-    institucion: "Instituto Gral José de San Martín F-49", 
-    anio: "2009 - 2014",
-    descripcion: ""
-  },
-  { 
-    id: 3, 
-    titulo: "Técnicatura Superior en Comunicación Social", 
+    titulo: "Tecnicatura Superior en Comunicación Social", 
     institucion: "Instituto San Miguel", 
     anio: "2016 - 2019",
     descripcion: "Estudios Finalizados. Título obtenido en 2019."
   },
   { 
-    id: 4, 
+    id: 2, 
     titulo: "Tecnicatura Universitaria en Programación", 
     institucion: "Universidad Tecnológica Nacional - Facultad Regional Tucumán", 
     anio: "2024 - 2026",
@@ -54,9 +40,9 @@ const dataProyectos = [
     nombre: 'Mundo Anime OK',
     tipo: 'React + Vite',
     descripcion: 'Portal informativo con enfoque en contenido, navegación clara y una experiencia ágil orientada al consumo diario.',
-    stack: ['React', 'Vite', 'UI responsive'],
+    stack: ['React', 'Vite', 'Next.js', 'API REST'],
     url: 'https://mundoanimeok.com.ar/',
-    previewImage: '/previews/MundoAnime.png',
+    previewImage: '/previews/MundoAnime.jpg',
     previewTitle: 'Portal de noticias y contenido',
     previewSummary: 'Inicio con jerarquía de lectura, bloques destacados y estética editorial para consumo rápido.',
     previewTone: 'anime',
@@ -65,10 +51,10 @@ const dataProyectos = [
     id: 2,
     nombre: 'Estudio Camaleón',
     tipo: 'React + Vite + Next',
-    descripcion: 'Sitio corporativo construido para presentar servicios con una estética cuidada, jerarquía visual y mejor conversión.',
-    stack: ['React', 'Vite', 'Next.js'],
+    descripcion: 'Sitio y plataforma de servicios digitales. Arquitectura modular, lógica de ruteo, optimización SEO y conexión con servicios backend.',
+    stack: ['Node.js', 'Express', 'MariaDB', 'Next.js'],
     url: 'https://www.estudiocamaleontuc.com/',
-    previewImage: '/previews/EstudioCamaleon.png',
+    previewImage: '/previews/EstudioCamaleon.jpg',
     previewTitle: 'Sitio corporativo y de servicios',
     previewSummary: 'Landing sobria con foco en presentación de marca, contacto y comunicación clara de servicios.',
     previewTone: 'studio',

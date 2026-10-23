@@ -2,36 +2,8 @@ import Estudios from './Estudios';
 import Tecnologias from './Tecnologias';
 import Certificados from './Certificados';
 import '../styles/Main.css';
-import { useEffect, useState } from 'react';
 
 function ProjectPreview({ proyecto }) {
-  const [imageState, setImageState] = useState('idle');
-
-  useEffect(() => {
-    if (!proyecto.previewImage) {
-      setImageState('missing');
-      return undefined;
-    }
-
-    let active = true;
-    const image = new Image();
-
-    setImageState('loading');
-    image.src = proyecto.previewImage;
-
-    image.onload = () => {
-      if (active) setImageState('loaded');
-    };
-
-    image.onerror = () => {
-      if (active) setImageState('missing');
-    };
-
-    return () => {
-      active = false;
-    };
-  }, [proyecto.previewImage]);
-
   return (
     <div className={`proyecto-preview proyecto-preview--${proyecto.previewTone}`} aria-hidden="true">
       <div className="preview-bar">
@@ -40,60 +12,14 @@ function ProjectPreview({ proyecto }) {
         <span />
       </div>
 
-      <div className={`preview-shell ${imageState === 'loaded' ? 'preview-shell--image' : ''}`}>
-        {imageState === 'loaded' ? (
-          <img
-            src={proyecto.previewImage}
-            alt={`Captura de ${proyecto.nombre}`}
-            className="project-preview-image"
-            loading="lazy"
-          />
-        ) : (
-          <div className="preview-fallback">
-            <div className="preview-hero">
-              <div className="preview-hero-copy">
-                <span className="preview-label">vista previa congelada</span>
-                <strong>{proyecto.previewTitle}</strong>
-                <p>{proyecto.previewSummary}</p>
-              </div>
-
-              <div className="preview-hero-visual">
-                <div className="preview-skeleton preview-skeleton--title" />
-                <div className="preview-skeleton preview-skeleton--line" />
-                <div className="preview-skeleton preview-skeleton--line short" />
-                <div className="preview-mini-grid">
-                  <div className="preview-mini-card" />
-                  <div className="preview-mini-card accent" />
-                </div>
-              </div>
-            </div>
-
-            <div className="preview-grid">
-              <div className="preview-panel preview-panel--main">
-                <span className="preview-panel-title">Contenido principal</span>
-                <div className="preview-post">
-                  <div className="preview-avatar" />
-                  <div className="preview-copy-stack">
-                    <div className="preview-skeleton preview-skeleton--line" />
-                    <div className="preview-skeleton preview-skeleton--line short" />
-                  </div>
-                </div>
-              </div>
-
-              <div className="preview-panel preview-panel--side">
-                <span className="preview-panel-title">Bloques clave</span>
-                <div className="preview-stat">
-                  <strong>UI</strong>
-                  <span>responsive</span>
-                </div>
-                <div className="preview-stat">
-                  <strong>Stack</strong>
-                  <span>{proyecto.stack[0]}</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        )}
+      <div className="preview-shell preview-shell--image">
+        <img
+          src={proyecto.previewImage}
+          alt={`Captura de ${proyecto.nombre}`}
+          className="project-preview-image"
+          loading="lazy"
+          decoding="async"
+        />
       </div>
     </div>
   );
@@ -117,7 +43,7 @@ function Main({ nombre, apellido, dataEstudios, dataCertificados, dataProyectos 
             <span className="hero-eyebrow">Técnico Universitario en Programación</span>
             <h1 className="hero-name">{nombre} {apellido}</h1>
             <p className="hero-description">
-              Técnico Universitario en Programación con perfil full stack. Formación complementaria en Comunicación Social. Especializado en desarrollo de interfaces y aplicaciones web con React, Vite y Next.js, con foco en estructura, rendimiento y experiencia de usuario.
+              Técnico Universitario en Programación (UTN) y Comunicador Social. Especializado en desarrollo backend y arquitecturas web Full Stack: diseño de APIs RESTful, persistencia de datos (Node.js, Express, MariaDB) e integración con interfaces modernas (React, Tailwind CSS).
             </p>
 
             <div className="hero-actions">
@@ -138,11 +64,19 @@ function Main({ nombre, apellido, dataEstudios, dataCertificados, dataProyectos 
             <div className="hero-panel-mobile-header">
               <h1 className="hero-panel-mobile-name">{nombre} {apellido}</h1>
             </div>
-            <img src="/perfil.jpg" alt="Nicolás Moya" className="hero-profile-pic" />
+            <img
+              src="/perfil.jpg?v=20261023"
+              alt="Nicolás Moya"
+              className="hero-profile-pic"
+              width="2862"
+              height="2906"
+              fetchPriority="high"
+              decoding="async"
+            />
             <div className="hero-panel-body hero-panel-box">
               <p className="hero-panel-kicker">Perfil profesional</p>
               <p className="hero-panel-text">
-                Enfocado en desarrollo full stack, interfaces claras y productos web listos para crecer en producción.
+                Enfocado en lógica de servidor, diseño de bases de datos relacionales y aplicaciones web completas listas para producción.
               </p>
             </div>
           </aside>
@@ -154,7 +88,7 @@ function Main({ nombre, apellido, dataEstudios, dataCertificados, dataProyectos 
           <span className="section-kicker">&gt; Sobre mí</span>
           <h2 className="section-title">Perfil técnico</h2>
           <p className="section-lead">
-            Perfil orientado al desarrollo full stack, con foco en soluciones web claras, mantenibles y listas para entornos profesionales.
+            Perfil orientado al desarrollo full stack, APIs REST, lógica backend y aplicaciones web.
           </p>
         </div>
 
@@ -175,7 +109,7 @@ function Main({ nombre, apellido, dataEstudios, dataCertificados, dataProyectos 
               </div>
               <div className="about-summary-item">
                 <span className="about-summary-label">Aporte</span>
-                <strong>Interfaces y aplicaciones web</strong>
+                <strong>APIs REST, lógica backend y aplicaciones web</strong>
               </div>
             </div>
           </article>
@@ -183,12 +117,12 @@ function Main({ nombre, apellido, dataEstudios, dataCertificados, dataProyectos 
           <div className="stack-grid">
             <article className="stack-card">
               <h3>Stack principal</h3>
-              <p>Interfaz, componentes, accesibilidad y estructura visual.</p>
+              <p>Lógica de negocio, APIs REST, bases de datos relacionales y frontend reactivo.</p>
               <div className="stack-list">
+                <span className="stack-tag">Node.js</span>
+                <span className="stack-tag">Express</span>
+                <span className="stack-tag">MariaDB / SQL</span>
                 <span className="stack-tag">React</span>
-                <span className="stack-tag">Vite</span>
-                <span className="stack-tag">Next.js</span>
-                <span className="stack-tag">CSS</span>
               </div>
             </article>
 

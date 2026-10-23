@@ -8,6 +8,8 @@
 .section {
   margin-bottom: 5rem;
   padding-inline: clamp(0rem, 1vw, 0.5rem);
+  content-visibility: auto;
+  contain-intrinsic-size: 0 700px;
 }
 
 .section-title {
@@ -52,7 +54,6 @@
   background: var(--surface);
   border: 1px solid var(--border);
   box-shadow: var(--shadow);
-  backdrop-filter: blur(12px);
 }
 
 .hero-section {
@@ -319,10 +320,10 @@
 .project-preview-image {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
   height: auto;
   min-height: 0;
-  max-height: none;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center;
   background-color: transparent;
 }
@@ -607,6 +608,7 @@
 
   .hero-section {
     padding: 1.25rem;
+    margin-bottom: 3rem;
   }
 
   .hero-grid {
@@ -637,7 +639,7 @@
   }
 
   .hero-profile-pic {
-    max-height: 460px;
+    max-height: 360px;
     object-position: center top;
     margin-bottom: 1rem;
   }
@@ -670,6 +672,10 @@
 
   .preview-shell {
     padding: 0.85rem;
+  }
+
+  .section {
+    margin-bottom: 3.5rem;
   }
 }
 
@@ -714,5 +720,9 @@
 
   .hero-action {
     width: 100%;
+  }
+
+  .hero-profile-pic {
+    max-height: 300px;
   }
 }

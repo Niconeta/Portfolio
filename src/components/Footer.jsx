@@ -24,7 +24,7 @@ function Footer() {
 
         <div className="footer-section">
           <h3>Sobre este sitio</h3>
-          <p>© 2025 Nicolás Moya. Todos los derechos reservados.</p>
+          <p>© 2026 Nicolás Moya. Todos los derechos reservados.</p>
         </div>
       </div>
     </footer>
