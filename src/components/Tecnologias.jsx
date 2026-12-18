@@ -1,5 +1,5 @@
-import { FaCss3Alt, FaGitAlt, FaHtml5, FaJs, FaNodeJs, FaReact } from 'react-icons/fa';
-import { SiExpress, SiMariadb, SiNextdotjs, SiRender, SiSocketdotio, SiTypescript, SiVercel, SiVite } from 'react-icons/si';
+import { FaAngular, FaCss3Alt, FaGitAlt, FaGithub, FaHtml5, FaJava, FaJs, FaNodeJs, FaReact } from 'react-icons/fa';
+import { SiDotnet, SiExpress, SiMariadb, SiNextdotjs, SiRender, SiSocketdotio, SiTypescript, SiVercel, SiVite } from 'react-icons/si';
 import '../styles/Tecnologias.css';
 
 function Tecnologias() {
@@ -15,6 +15,7 @@ function Tecnologias() {
         { nombre: 'React', icono: <FaReact /> },
         { nombre: 'TypeScript', icono: <SiTypescript /> },
         { nombre: 'Next.js', icono: <SiNextdotjs /> },
+        { nombre: 'Angular', icono: <FaAngular /> },
       ],
     },
     {
@@ -25,9 +26,10 @@ function Tecnologias() {
         { nombre: 'Node.js', icono: <FaNodeJs /> },
         { nombre: 'Express', icono: <SiExpress /> },
         { nombre: 'WebSockets', icono: <SiSocketdotio /> },
-        { nombre: 'MariaDB', icono: <SiMariadb /> },
+        { nombre: 'MariaDB / MySQL', icono: <SiMariadb /> },
         { nombre: 'APIs REST', icono: <FaNodeJs /> },
-        { nombre: 'Git', icono: <FaGitAlt /> },
+        { nombre: 'Java', icono: <FaJava /> },
+        { nombre: '.NET', icono: <SiDotnet /> },
       ],
     },
     {
@@ -49,6 +51,7 @@ function Tecnologias() {
       descripcion: 'Orden, control de versiones y foco en calidad de implementación.',
       tecnologias: [
         { nombre: 'Git', icono: <FaGitAlt /> },
+        { nombre: 'GitHub', icono: <FaGithub /> },
         { nombre: 'Componentes', icono: <FaReact /> },
         { nombre: 'Accesibilidad', icono: <FaCss3Alt /> },
         { nombre: 'Maquetación', icono: <FaHtml5 /> },
